@@ -31,6 +31,17 @@ module.exports = {
         test: /.svg$/,
         loader: 'svg-inline-loader'
     },
+    {
+      test: /\.(png|svg|jpg|gif|pdf)$/,
+      use: [
+        {
+          loader: 'file-loader',
+          options: {
+            name: '[name].[ext]'
+          }
+        }
+      ]
+    },
     ]
   },
   resolve: {
