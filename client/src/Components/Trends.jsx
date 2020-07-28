@@ -1,16 +1,17 @@
 import API_KEY from '../../../config';
 import React, { useState, useEffect } from "react";
-import ReactMapGL, { Marker, Popup } from "react-map-gl";
+import ReactMapGL, {Popup, Marker} from "react-map-gl";
+import swal from '@sweetalert/with-react'
 import * as raidData from "../data/raid-data.json";
 import App from './App'
 
 export default function Trends() {
   const [viewport, setViewport] = useState({
-    latitude: 40.7606,
+    latitude: 40.9606,
     longitude: -73.9352,
     width: "100vw",
     height: "100vh",
-    zoom: 9.6
+    zoom: 8.7
   });
   const [selectedRaid, setSelectedRaid] = useState(null);
 
@@ -30,7 +31,7 @@ export default function Trends() {
   const trend = (<ReactMapGL
     {...viewport}
     mapboxApiAccessToken={API_KEY.MAPBOX}
-    mapStyle="mapbox://styles/mapbox/light-v10"
+    mapStyle="mapbox://styles/mapbox/dark-v10"
     onViewportChange={viewport => {
       setViewport(viewport);
     }}
@@ -60,9 +61,9 @@ export default function Trends() {
             setSelectedRaid(null);
           }}
         >
-          <div>
-            <h4>{selectedRaid.location}</h4>
-            <p>Raided on {selectedRaid.date}</p>
+          <div className="popup">
+            <h4>{selectedRaid.location} - {selectedRaid.date}</h4>
+            <p>{selectedRaid.description}</p>
           </div>
         </Popup>
       ) : null}
@@ -71,8 +72,29 @@ export default function Trends() {
 let [showHomePage, setHomePage] = useState(false);
 let [showButton, setButton] = useState(true);
 let [showTrend, setTrend] = useState(true);
+let [popup, setPop] = useState(false);
 
 const homePage = <App/>
+
+
+const popupBtn = (
+  <div>
+    <button className='popup-btn' onClick={
+      ()=>swal(
+      <div>
+        <h3>IDP's 2018 ICE RAID TREND REPORTS </h3>
+        <hr></hr>
+        {" "}
+          This map includes summaries of raids that have been reported to Immigrant Defense Project (IDP) in 2018.
+          <br/> <br/>
+          From the information collected, IDP has been able to interpret and extrapolate trends in the enforcement tactics used by ICE to target and arrest immigrants in the New York Metropolitan area.
+          <br/> <br/>
+          Each point on the map is an approximation based on the zip code or county of the raid, and therefore, not an exact location.
+      </div>, {
+        buttons: { cancel: true }
+      })}>
+    About ICE Trend Report Map</button>
+  </div>)
 
 const btn = (
   <button className='back-arrow'
@@ -83,6 +105,7 @@ const btn = (
   return (
     <div>
       {showButton ? btn : null}
+      {showButton ? popupBtn : null}
       {showTrend ? trend : null}
       {showHomePage ? homePage : null}
     </div>
