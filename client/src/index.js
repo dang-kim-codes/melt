@@ -1,0 +1,1 @@
+mapboxgl.accessToken = process.evn.MAPBOX;

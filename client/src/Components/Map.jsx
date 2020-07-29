@@ -9,26 +9,27 @@ import GoogleMaps from './GoogleMaps';
 import App from './App';
 import API_KEY from '../../../config'
 
-// Options to pass to google maps
-// Do it outside to avoid rerendering map to original center location yay
 const libraries = ["places"];
-const mapContainerStyle = {
-  width: '100vw',
-  height: '100vh',
-};
+  const mapContainerStyle = {
+    width: '100vw',
+    height: '100vh',
+  };
 
-// Initial coordinates
-// Will alert with a pop up because Im current within range
-let center = {
-  lat: 37.5802737,
-  lng: -121.9615086,
-}
 
-const options = {
-  styles: mapStyles,
-  disableDefaultUI: true,
-  zoomControl: true,
-}
+  const options = {
+    styles: mapStyles,
+    disableDefaultUI: true,
+    zoomControl: true,
+  }
+
+  // Initial coordinates
+  let center = {
+    lat: 37.5802737,
+    lng: -121.9615086,
+  }
+
+
+
 
 const Map = () => {
   const [markers, setMarkers] = useState([]);
@@ -44,6 +45,9 @@ const Map = () => {
     setMarkers(response.data);
   }
 
+  // Options to pass to google maps
+  //avoid rerendering map to original center location by assign to a variable
+
   // Send coordinates to db
   const postRaid = (coordinates) => {
     console.log('post raid', coordinates);
@@ -53,9 +57,9 @@ const Map = () => {
 
   //  Load Google API
   const {isLoaded, loadError} = useLoadScript({
-   // googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_API_KEY,
-    googleMapsApiKey: API_KEY,
+    googleMapsApiKey: API_KEY.GOOGLE_MAP,
     libraries,
+    center
   });
 
   // Prevent rerenders when adding new markers
@@ -91,7 +95,7 @@ const Map = () => {
   const btn = (
     <button className='back-arrow'
       onClick={() => {setHomePage(true); setButton(false); setMap(false); setLocate(false); setSearch(false); } }>
-      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      <i className="fa fa-arrow-left" aria-hidden="true"></i>
     </button>)
 
   const google = <GoogleMaps
@@ -110,6 +114,7 @@ const Map = () => {
 
   if (loadError) return "Error laoding maps";
   if (!isLoaded) return "Loading maps";
+
   return (
     <div>
       {showButton ? btn : null}

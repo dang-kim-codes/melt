@@ -6,10 +6,9 @@ import swal from '@sweetalert/with-react'
 const GoogleMaps = (props) => {
   const {mapContainerStyle, zoom, center, options, onMapClick, onMapLoad, setSelected, selected, markers} = props;
   const newestRaid = markers[markers.length-1];
-
   if (newestRaid) {
-    console.log('current location', String(center.lat).slice(0,4))
-    console.log('new raid enter', String(newestRaid.lat).slice(0,4))
+    console.log('lat', String(center.lat))
+    console.log('long', String(newestRaid.lng))
     if (String(newestRaid.lat).slice(0,4) === String(center.lat).slice(0,4)) {
 
       swal(<div>

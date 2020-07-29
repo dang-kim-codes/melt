@@ -1,8 +1,8 @@
 import React from 'react';
 import App from './App'
 import swal from '@sweetalert/with-react'
-// import Pop from './Pop'
 import Popup from "reactjs-popup";
+import PasswordShowHide from './PasswordShowHide';
 
 class Login extends React.Component {
   constructor(props) {
@@ -11,11 +11,21 @@ class Login extends React.Component {
       showSignUp: true,
       showLogin: true,
       showHomePage: false,
+      user: '',
+      password: '',
     };
     this.handleLogin= this.handleLogin.bind(this);
     this.handleSignUp = this.handleSignUp.bind(this);
     this.handleDemo = this.handleDemo.bind(this);
+    this.handleChange= this.handleChange.bind(this);
   }
+
+  handleChange(e){
+    this.setState({
+      [name]: e.target.value
+    })
+  }
+
 
   handleLogin(){}
 
@@ -46,8 +56,9 @@ class Login extends React.Component {
                 {" "}
                 <div className="form-container sign-up-container">
                   <form>
-                    <input type="text" placeholder="Username" value=""/>  <br/>
-                    <input type="email" placeholder="Pasdword" value=""/>  <br/>
+                    <input type="text" placeholder="Username" name="user" onChange={this.handleChange}/>  <br/>
+                    <PasswordShowHide password={this.state.password} />
+                    {/* <input type="text" placeholder="Password" name="password" onChange={this.handleChange}/>  <br/> */}
                     <br/>
                   </form>
                 </div>
@@ -56,6 +67,7 @@ class Login extends React.Component {
                 <button
                   className="button"
                   onClick={() => {
+                    this.handleDemo();
                     console.log("modal closed ");
                     close();
                   }}>

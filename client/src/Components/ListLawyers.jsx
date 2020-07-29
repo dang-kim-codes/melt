@@ -60,6 +60,7 @@ class ListLawyers extends React.Component {
 
   render() {
     const button = (<button className='back-arrow' onClick={this.handleHomePage}><i class="fa fa-arrow-left" aria-hidden="true"></i></button>)
+
     const lawyers = this.state.lawyers;
     const {showLawyers, showHomePage, showButton, showList} = this.state;
     const homePage = <App/>
