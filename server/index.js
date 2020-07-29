@@ -4,7 +4,9 @@ const bodyParser = require('body-parser');
 const app = express();
 const controller = require('./controller.js')
 const port = 4444;
+const cors = require('cors')
 
+app.use(cors())
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static('./public'));

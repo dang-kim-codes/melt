@@ -38,12 +38,10 @@ const post = (req, res) => {
 const sendsms = (req, res) => {
   res.header('Content-Type', 'application/json');
   const client = require('twilio')(accountSid, authToken);
-  const emergencyContact = ['+14082508082']
-  for (let i = 0; i < emergencyContact.length; i++) {
     client.messages
     .create({
       from: process.env.TWILIO_PHONE_NUMBER,
-      to: emergencyContact[i],
+      to: process.env.CONTACT_ONE,
       body: req.body.data
     })
     .then(() => {
@@ -53,7 +51,6 @@ const sendsms = (req, res) => {
       console.log(err);
       res.send(JSON.stringify({ success: false }));
     })
-  }
 }
 
 const findLawyers = (req, res) => {
