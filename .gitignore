@@ -8,4 +8,5 @@ build/
 dist/
 
 /config.js
+/fire.js
 /.env

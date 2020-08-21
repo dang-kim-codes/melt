@@ -6,7 +6,7 @@ import mapStyles from "../../../public/mapStyles";
 import Search from './Search';
 import Locate from './Locate';
 import GoogleMaps from './GoogleMaps';
-import App from './App';
+import Home from './Home';
 import API_KEY from '../../../config'
 
 const libraries = ["places"];
@@ -24,27 +24,23 @@ const libraries = ["places"];
 
   // Initial coordinates
   let center = {
-    lat: 37.5802737,
-    lng: -121.9615086,
+    lat: 39.011902,
+    lng: -98.484245,
   }
 
-
-
-
-const Map = () => {
-  const [markers, setMarkers] = useState([]);
-  const [selected, setSelected] = useState(null);
+  const Map = () => {
+    const [markers, setMarkers] = useState([]);
+    const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     fetchData();
-  }, [])
+  }, []);
 
   async function fetchData() {
     const response = await axios.get("/raidMarkers");
     console.log(response.data);
     setMarkers(response.data);
   }
-
   // Options to pass to google maps
   //avoid rerendering map to original center location by assign to a variable
 
@@ -90,7 +86,7 @@ const Map = () => {
   let [showLocate, setLocate] = useState(true);
   let [showSearch, setSearch] = useState(true);
 
-  const homePage = <App/>
+  const homePage = <Home/>
 
   const btn = (
     <button className='back-arrow'

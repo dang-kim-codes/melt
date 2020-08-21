@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Login from './Components/Login';
+import App from './Components/App';
 
 
-ReactDOM.render(<Login />, document.getElementById('app'));
+ReactDOM.render(<App />, document.getElementById('app'));

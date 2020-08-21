@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import ReactMapGL, {Popup, Marker} from "react-map-gl";
 import swal from '@sweetalert/with-react'
 import * as raidData from "../data/raid-data.json";
-import App from './App'
+import Home from './Home'
 
 export default function Trends() {
   const [viewport, setViewport] = useState({
@@ -74,7 +74,7 @@ let [showButton, setButton] = useState(true);
 let [showTrend, setTrend] = useState(true);
 let [popup, setPop] = useState(false);
 
-const homePage = <App/>
+const homePage = <Home/>
 
 
 const popupBtn = (

@@ -21,7 +21,12 @@ const raidSchema = new mongoose.Schema({
   },
   lat: Number,
   lng: Number,
-  time: Date
+  time: Date,
+  coordinates: {
+    lat: Number,
+    lng: Number,
+    time: Date
+  }
 });
 
 const Raid = mongoose.model('Raid', raidSchema);

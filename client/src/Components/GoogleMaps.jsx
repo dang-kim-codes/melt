@@ -6,6 +6,9 @@ import swal from '@sweetalert/with-react'
 const GoogleMaps = (props) => {
   const {mapContainerStyle, zoom, center, options, onMapClick, onMapLoad, setSelected, selected, markers} = props;
   const newestRaid = markers[markers.length-1];
+
+  const [thumbsUp, setThumbsUp] = useState(0);
+  const [thumbsDown, setThumbsDown] = useState(0);
   if (newestRaid) {
     console.log('lat', String(center.lat))
     console.log('long', String(newestRaid.lng))
@@ -58,7 +61,7 @@ const GoogleMaps = (props) => {
     <div>
         <GoogleMap
         mapContainerStyle={mapContainerStyle}
-        zoom={7}
+        zoom={4}
         center={center}
         options={options}
         onClick={onMapClick}
@@ -68,12 +71,12 @@ const GoogleMaps = (props) => {
           <Marker
             key={index}
             position={{ lat: marker.lat, lng: marker.lng }}
-            icon ={{
-              url:'./dumpTrump.svg',
-              scaledSize: new window.google.maps.Size(45,45),
-              origin: new window.google.maps.Point(0,0),
-              anchor: new window.google.maps.Point(15,15),
-            }}
+            // icon ={{
+            //   url:'./dumpTrump.svg',
+            //   scaledSize: new window.google.maps.Size(45,45),
+            //   origin: new window.google.maps.Point(0,0),
+            //   anchor: new window.google.maps.Point(15,15),
+            // }}
             onClick= {() => {
               setSelected(marker);
             }}
@@ -88,14 +91,20 @@ const GoogleMaps = (props) => {
                 }}
               >
                 <div>
-                  <h2>
-                    <span role="img" aria-label="bear">
-                      🤡🤡🤡🤡
-                    </span>{" "}
-                    <br/>
-                    Alert
-                  </h2>
-                  <p>Raid {formatRelative(new Date(selected.time), new Date())}</p>
+                  <p> Raid on {formatRelative(new Date(selected.time), new Date())}</p>
+                  <button
+                    onClick={()=> setThumbsUp(thumbsUp + 1)}
+                  >
+                    <i class="fas fa-thumbs-up"></i>
+                    {thumbsUp}
+                  </button>
+
+                  {'    '}
+                  <button
+                    onClick={() => setThumbsDown(thumbsDown + 1)}
+                  >
+                    <i class="fas fa-thumbs-down"></i> {thumbsDown}
+                  </button>
                 </div>
               </InfoWindow>
             ) : null}

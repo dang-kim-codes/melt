@@ -16,6 +16,11 @@ const generateSeed = (n) => {
       },
       lat: 41.21055054923502,
       lng: -74.75304431249998,
+      coordinates: {
+        lat: 36.169941,
+        lng: -115.139832,
+        time: 'Thurs Aug 20 2020 09:24:08 GMT-0700 (Pacific Daylight Time)'
+      },
       time: 'Sat Jul 25 2020 09:24:08 GMT-0700 (Pacific Daylight Time)'
     }
     users.push(user);

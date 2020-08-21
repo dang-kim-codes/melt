@@ -1,7 +1,7 @@
 import React from 'react';
 import $ from 'jquery';
 import axios from 'axios';
-import App from './App';
+import Home from './Home';
 import List from './List';
 
 class ListLawyers extends React.Component {
@@ -63,7 +63,7 @@ class ListLawyers extends React.Component {
 
     const lawyers = this.state.lawyers;
     const {showLawyers, showHomePage, showButton, showList} = this.state;
-    const homePage = <App/>
+    const homePage = <Home/>
     const list = (<div>{lawyers.map((lawyer, index) => <List key={index} lawyer={lawyer}/>)}</div>)
     const listLawyers = (<div className='lawyer-btn'>
         <div className="LocationAutosuggestInput__InputContainer-sc-113k62k-1 kyOPmV">
