@@ -50,7 +50,7 @@ class Login extends React.Component {
         </button>
 
         <button
-         className='home-btn'
+        className='home-btn'
         onClick={this.signUp}
         >
           Sign Up
