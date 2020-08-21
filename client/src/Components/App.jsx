@@ -1,8 +1,21 @@
 import React from 'react';
 import fire from '../../../fire'
+import firebase from 'firebase'
+import StyledFirebaseAuth from 'react-firebaseui/StyledFirebaseAuth';
 import Home from './Home'
 import Login from './Login'
 
+// Configure FirebaseUI.
+const uiConfig = {
+  // Popup signin flow rather than redirect flow.
+  signInFlow: 'popup',
+  // Redirect to /signedIn after sign in is successful. Alternatively you can provide a callbacks.signInSuccess function.
+  signInSuccessUrl: '/signedIn',
+  // We will display Google and Facebook as auth providers.
+  signInOptions: [
+    firebase.auth.GoogleAuthProvider.PROVIDER_ID
+  ]
+};
 
 class App extends React.Component {
   constructor(props) {
@@ -51,6 +64,7 @@ class App extends React.Component {
     return (
       <div>
         {this.state.user ? homePage : loginPage}
+        <StyledFirebaseAuth uiConfig={uiConfig} firebaseAuth={firebase.auth()}/>
       </div>
 
     );
