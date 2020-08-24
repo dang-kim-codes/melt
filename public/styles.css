@@ -12,23 +12,6 @@ body {
   font-size: 18px;
 }
 
-
-.title{
-  font-size: 140px;
-  font-weight: 300;
-  color: white;
-  line-height: 120px;
-  padding-top: 25%;
-}
-
-.decs{
-  font-size: 18px;
-}
-
-.login{
-  padding-top: 5%;
-}
-
 .pageLayout {
   color: white;
   text-align: center;
@@ -36,6 +19,64 @@ body {
   letter-spacing: 0.8px;
   padding-top: 10%;
   padding-bottom: 10%;
+}
+
+.login-div {
+  background-color: #fff;
+  margin: 100px auto;
+  width: 80%;
+  padding:60px;
+}
+
+.title, .sub-title {
+  text-align: center;
+  color: #505050;
+}
+
+.title{
+  font-weight: lighter;
+  font-size: 75px;
+}
+
+.sub-title{
+  font-size: 12px
+}
+
+.form{
+  width: 100%;
+  margin-top:30px;
+}
+
+.form input{
+  font-size: 18px;
+  padding: 10px 20px 10px 5px;
+  border: none;
+  outline: none;
+  background:none;
+}
+
+.username, .password {
+  display:block;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  /* padding: 10px; */
+  margin: 10px 0;
+}
+
+.form svg{
+  height: 25px;
+  margin-bottom: -5px;
+  margin-left: 10px;
+  margin-right: 5px;
+}
+
+.options{
+  font-size: 12px;
+  display:flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 5px 0px;
+  margin-bottom: 30px;
 }
 
 .panic-btn{
@@ -56,19 +97,31 @@ body {
   transition: transform .2s; /* Animation */
 }
 
-.home-btn {
-  border-radius: 100px;
+button.signin-btn{
+  width:100%;
   color: white;
+  border: none;
+  font-size: 18px;
+  padding: 12px 10px;
+  border-radius: 30px;
   background-color: #84b3a754;
   border-color: transparent;
-  font-weight: bold;
-  font-size: 16px;
+  margin-bottom: 5px;
   line-height: 1.2;
   letter-spacing: 1.3px;
   border-width: 1px;
-  margin: 5px;
   box-shadow: 0px 1px 4px white;
-  transition: transform .2s; /* Animation */
+  transition: transform .2s;
+}
+
+.sign-up{
+  text-align: center;
+  font-size: 12px;
+}
+
+a {
+  text-decoration: none;
+  color: #505050;
 }
 
 .btn {
@@ -95,7 +148,7 @@ body {
   transform: scale(1.1);
 }
 
-.home-btn:hover{
+button.signin-btn:hover{
   color: #84b3a7;
   background-color: white;
   border-color: #84b3a7;
@@ -364,4 +417,10 @@ html .getUiSvgContainer__SvgContainer-sc-12y8qp5-0, body .getUiSvgContainer__Svg
   font-size: 16px;
   box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.21);
   margin-bottom: 28px;
+}
+
+.error-msg{
+  text-align: center;
+  font-size: 12px;
+  text-decoration: italic;
 }
