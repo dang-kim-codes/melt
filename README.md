@@ -19,5 +19,6 @@ Render a ranked list of immigration lawyers by user’s zip code utilizing Yelp�
 ![ImmigrationLawyers](https://media.giphy.com/media/g3nolgKlmmvy8BWLxq/giphy.gif)
 
 Translate data scraped from Immigration Defense Project’s NY Trend ICE Report onto a map to display each raid location and summary of the report 
+
 ![SummaryReport](https://media.giphy.com/media/BPPNE04xvWSJlbxFfW/giphy.gif)
 
