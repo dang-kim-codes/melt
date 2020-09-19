@@ -1,5 +1,5 @@
 # MELT #
-Provides communities with a way to report and see on a map oher reports of Immigrations and Customs Enforcement (ICE) raids. (React, Node.js, Express.js, MongoDB, Firebase)	
+Provides communities with a way to report and see other reports of Immigrations and Customs Enforcement (ICE) raids on a map. (React, Node.js, Express.js, MongoDB, Firebase)	
 
 ## Demo
 Manage user data and sessions securely using Firebase Authentication with Email and Google
