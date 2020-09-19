@@ -5,7 +5,7 @@ Provides communities with a way to report and see on a map oher reports of Immig
 Manage user data and sessions securely using Firebase Authentication with Email and Google
 ![Authentication](https://media.giphy.com/media/WX1ezrqKtqLk7bO1BB/giphy.gif)
 
-A list of right when interacting with ICE.
+A list of right when interacting with ICE
 
 ![ImmigrationRights](https://media.giphy.com/media/kmFU1e1e3IaiK9M1er/giphy.gif)
 
